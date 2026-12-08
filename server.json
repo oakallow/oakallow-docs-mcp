@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.oakallow/oakallow-docs",
+  "title": "oakallow docs",
+  "description": "Search the oakallow API docs, FAQ and OpenAPI spec. Read-only, no sign-in.",
+  "websiteUrl": "https://www.oakallow.com/docs",
+  "repository": {
+    "url": "https://github.com/oakallow/oakallow-docs-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://docs.oakallow.io/mcp"
+    }
+  ]
+}

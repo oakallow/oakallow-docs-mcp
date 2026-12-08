@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly, Mondays 14:00 UTC: catches drift on the live endpoint between commits.
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate listing files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install check-jsonschema
+        run: pip install check-jsonschema==0.29.4
+
+      - name: JSON files parse
+        run: |
+          for f in server.json tools.json glama.json examples/*.json; do
+            python -m json.tool "$f" > /dev/null
+            echo "ok $f"
+          done
+
+      - name: server.json matches the MCP Registry schema
+        run: |
+          schema="$(python -c 'import json; print(json.load(open("server.json"))["$schema"])')"
+          echo "schema: $schema"
+          check-jsonschema --schemafile "$schema" server.json
+
+      - name: No em dashes in public text
+        run: |
+          python3 -c "
+          import sys
+          bad = [f for f in ['README.md', 'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md', 'server.json', 'tools.json'] if chr(0x2014) in open(f, encoding='utf-8').read()]
+          print('em dash in: ' + ', '.join(bad) if bad else 'ok')
+          sys.exit(1 if bad else 0)
+          "
+
+  live:
+    name: Live endpoint matches tools.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: tools/list on the hosted server returns the tools in tools.json
+        run: |
+          url="$(python3 -c 'import json; print(json.load(open("server.json"))["remotes"][0]["url"])')"
+          curl -sf "$url" -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' > live.json
+          python3 - <<'PY'
+          import json
+          live = json.load(open("live.json"))["result"]["tools"]
+          listed = json.load(open("tools.json"))["tools"]
+          assert live == listed, "tools.json differs from tools/list on the live server"
+          print(f"ok: {len(live)} tools match")
+          PY
+
+      - name: A search returns results
+        run: |
+          url="$(python3 -c 'import json; print(json.load(open("server.json"))["remotes"][0]["url"])')"
+          curl -sf "$url" -H 'content-type: application/json' \
+            -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_docs","arguments":{"query":"permission check","limit":3}}}' \
+            | grep -q 'permissions/check'
+          echo "ok"

@@ -1,0 +1,5 @@
+{
+  "servers": {
+    "oakallow-docs": { "type": "http", "url": "https://docs.oakallow.io/mcp" }
+  }
+}
