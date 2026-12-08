@@ -11,21 +11,48 @@ oakallow adds permission checks, human approvals and signed audit trails to the 
 https://docs.oakallow.io/mcp
 ```
 
-- **Free and open.** No account, no API key, no sign-in.
+- **Free.** No account, no API key, no sign-in.
 - **Read-only.** It reads oakallow's public docs and nothing else.
-- **Always current.** It reads the published docs and refreshes every hour.
+- **Current.** It reads the published docs and refreshes every hour.
 
-## Quick start
+## Which oakallow server do you need?
+
+oakallow has two MCP servers. This one is for **writing code**. You can add both.
+
+| | oakallow docs (this one) | oakallow connector |
+|---|---|---|
+| Use it to | Look up oakallow's API while you write an integration | Let an agent ask oakallow for permission and approval at run time |
+| URL | `https://docs.oakallow.io/mcp` | `https://api.oakallow.io/mcp` |
+| Sign-in | None | Your oakallow account (OAuth) |
+| Can see | Public documentation only | Your orgs, tools, approvals and receipts |
+| Listing | this repository | [oakallow/oakallow-mcp](https://github.com/oakallow/oakallow-mcp) |
+
+## Set it up
+
+Every client uses the same URL, `https://docs.oakallow.io/mcp`, over Streamable HTTP. There is nothing to sign in to.
+
+### Claude (web and desktop)
+
+1. Open **Settings**, then **Connectors**, and click **Add custom connector**.
+2. Name it `oakallow docs` and enter the URL `https://docs.oakallow.io/mcp`.
+3. Leave the advanced OAuth settings empty and click **Add**.
+4. In a chat, open the tools menu and make sure **oakallow docs** is turned on.
+
+On a Team or Enterprise plan, an owner adds the connector for the organization first. Each member then clicks **Connect**. No sign-in page appears, because the server has no accounts.
 
 ### Claude Code
 
+For every project:
+
 ```bash
-claude mcp add --transport http oakallow-docs https://docs.oakallow.io/mcp
+claude mcp add --scope user --transport http oakallow-docs https://docs.oakallow.io/mcp
 ```
+
+Leave out `--scope user` to add it to the current project only.
 
 ### VS Code (GitHub Copilot)
 
-Add to `.vscode/mcp.json`:
+Add to `.vscode/mcp.json` in your project:
 
 ```json
 {
@@ -34,6 +61,8 @@ Add to `.vscode/mcp.json`:
   }
 }
 ```
+
+Then use Copilot Chat in **Agent** mode, where MCP tools are available.
 
 ### Cursor
 
@@ -59,17 +88,23 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 }
 ```
 
-### Claude, ChatGPT and other chat apps
+### Other clients
 
-Add a custom connector with the URL `https://docs.oakallow.io/mcp` and no authentication.
+Any MCP client that supports remote servers over Streamable HTTP works. Add `https://docs.oakallow.io/mcp` with no authentication. Ready-made config files are in [examples/](examples).
 
-More configs are in [examples/](examples).
+### Check that it works
 
-## Try it
+Ask your assistant:
 
-Once it is connected, ask your assistant things like:
+> Use oakallow docs to list the topics it covers.
 
-- "Add an oakallow permission check before this tool runs. Look up the endpoint first."
+It should call `list_topics` and answer with the oakallow reference sections, FAQ entries and API tags. If it answers from memory instead, check the server is turned on in your client and ask again.
+
+## What to ask
+
+Once it is connected, ask in plain words. Naming "oakallow docs" helps the assistant pick the right tool.
+
+- "Add an oakallow permission check before this tool runs. Look up the endpoint in oakallow docs first."
 - "What does oakallow return when an approval request is already pending?"
 - "Write a client for the oakallow OakGuard endpoints from the OpenAPI spec."
 - "How do I call oakallow from GitHub Actions without an API key?"
@@ -99,8 +134,9 @@ tags: Approvals
 
 ### Authentication
 One of:
-- ApiKeyCustomer (X-API-Key header): Standard runtime API key. ...
-- WorkloadToken (Authorization: Bearer): Keyless access. ...
+- ApiKeyCustomer (X-API-Key header): Standard runtime API key.
+- WorkloadToken (Authorization: Bearer): Keyless access.
+- OAuth2 (oauth2): OAuth 2.1 access tokens issued by oakallow's self-hosted authorization server.
 
 ### Request body (required)
 ...
@@ -124,18 +160,6 @@ Nothing in this server is written by hand. It reads what oakallow publishes:
 The docs are refreshed every hour. If the live docs cannot be reached, the server answers from a recent copy and says so.
 
 The server is hosted by oakallow. This repository holds its public listing: the MCP Registry entry, a copy of its tools, client examples and this README.
-
-## Docs server or oakallow connector?
-
-oakallow has two MCP servers, and you can add both.
-
-| | oakallow docs | oakallow connector |
-|---|---|---|
-| Endpoint | `https://docs.oakallow.io/mcp` | `https://api.oakallow.io/mcp` |
-| For | Writing code that calls oakallow | Agents asking oakallow for permission and approval at run time |
-| Sign-in | None | OAuth 2.1 |
-| Reads | Public documentation | Your orgs, tools, approvals and receipts |
-| Repository | this one | [oakallow/oakallow-mcp](https://github.com/oakallow/oakallow-mcp) |
 
 ## Privacy
 
