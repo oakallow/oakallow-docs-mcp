@@ -163,7 +163,9 @@ The server is hosted by oakallow. This repository holds its public listing: the 
 
 ## Privacy
 
-The server keeps nothing about who calls it: no accounts, no cookies, no query log. It sends nothing anywhere except requests for oakallow's public docs. The hosted endpoint runs on Cloudflare Workers, which keeps standard request logs.
+The server keeps nothing about who calls it: no accounts, no cookies, no query log. It never stores your questions, search terms, arguments or IP address. It sends nothing anywhere except requests for oakallow's public docs.
+
+To see whether the server is used, it counts connections and tool calls. Each count holds only the tool name, the app name your client reports (for example `claude-code`) and the product name from its User-Agent. The hosted endpoint runs on Cloudflare Workers, which keeps standard request logs.
 
 ## Security
 
