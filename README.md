@@ -14,7 +14,7 @@ https://docs.oakallow.io/mcp
 - **Free.** No account, no API key, no sign-in.
 - **Read-only.** It reads oakallow's public docs and nothing else.
 - **Current.** It reads the published docs and refreshes every hour.
-- **Blueprints.** Working samples your assistant can run against a test org, or build into your own stack your own way.
+- **Blueprints.** Complete, working patterns for your own MCP server with oakGuard built in, which your assistant builds into your stack your own way.
 
 ## Which oakallow server do you need?
 
@@ -120,27 +120,28 @@ Once it is connected, ask in plain words. Naming "oakallow docs" helps the assis
 | `get_doc` | Returns the full text of one section, by the id `search_docs` gave it (for example `docs#permission-check`). |
 | `get_endpoint` | Describes one REST operation: what it does, how it authenticates, its parameters, request body, responses and the errors it can refuse with. Accepts `/v1/orgs/:org/tenants`, `/v1/orgs/{org_id}/tenants` or a full URL, and suggests the closest match for a mistyped path. |
 | `get_spec` | Returns the OpenAPI 3.1 document as JSON. Filter by `tag` (for example `oakGuard`) or `path_prefix` (for example `/partner/v1`) to get a smaller, valid document with only the operations and schemas you need. |
-| `list_blueprints` | Lists the oakallow blueprints: what each does, its tracks and its working sample. |
-| `get_blueprint` | Returns one blueprint: a no-code Try it, the oakallow setup, sign-in, the flow, the partner track, rules, card states, the working sample, tests and the finish line. Pick a `track`: `own_team` (your own org) or `partner` (your customers' orgs). Ask for one `section`, or one sample `file`, at a time to keep answers short. |
+| `list_blueprints` | Lists the oakallow blueprints: what each does and its working sample. |
+| `get_blueprint` | Returns one blueprint: what to set up in oakallow, the steps, the server (OAuth 2.1, oakGuard built in), the tools and their annotations, the flow, the MCP Apps card, the setup checklist, the working sample, tests and the finish line. Pick a `track`: `own_team` (your own org) or `partner` (your customers' orgs). Ask for one `section`, or one sample `file`, at a time to keep answers short. |
 | `list_topics` | Lists everything the docs cover: reference sections, FAQ entries, guides, blueprints and API tags with their endpoint counts. |
 
 Every tool is read-only and marked `readOnlyHint: true`.
 
 ## Blueprints
 
-A blueprint is a working sample for governing an agent with oakallow, for example granting credits only after a person approves. Three ways to use one, from quickest to production:
+A blueprint is a complete, working pattern for your own MCP server with oakGuard built in, the way a production app's server is built: OAuth 2.1 sign-in, tools annotated so they land correctly in oakallow, a server that asks oakallow before every governed tool, an MCP Apps card that carries the live status, and a setup checklist. The first one grants credits after a coupon investigation, only after a person approves.
 
-1. **Try it** with a few calls and an API key against a test org, before you write any code.
-2. **Run the sample**: a small working MCP server over fake data. Run it as is against a test org.
-3. **Build it in**: your assistant builds the same thing into your own stack, your way, reusing what fits.
+Two ways to use one:
 
-Each one gets you to the finish line: your oakallow setup, your server asking oakallow first and running an approved request once with exactly the approved arguments, and proof it works (the tests pass, and each REF shows as ran once and confirmed in oakGuard, Executions). Every endpoint a blueprint names is checked against the published API spec, and the assistant checks each one with `get_endpoint` before writing the call.
+1. **Run the sample** as it is against a test org: a remote MCP server on Cloudflare Workers with demo data.
+2. **Build it in**: your assistant builds the same thing into your own stack and backend, your way, reusing what fits.
+
+Each gets you to the finish line: your oakallow setup (account and passkey, notification channels, approvers, a trusted workload for the server, the tools), your server asking oakallow first and running an approved request once with exactly the approved arguments, and proof it works (the tests pass, and each REF shows as ran once and confirmed in oakGuard, Executions). Every endpoint a blueprint names is checked against the published API spec, and the assistant checks each one with `get_endpoint` before writing the call.
 
 Blueprints are examples. Review them, test them in a test org, and adapt them to your environment before production use.
 
 ### Prompt: `build_blueprint`
 
-In clients that support MCP prompts (in Claude Code, type `/` and pick it), `build_blueprint` takes a blueprint `slug` and an optional `track`. It asks whether you want to try it, run the sample or build it in, shows you a plan before writing anything, keeps the safety rules (fail closed, no keys in code, no auto-approval), and finishes by running the tests.
+In clients that support MCP prompts (in Claude Code, type `/` and pick it), `build_blueprint` takes a blueprint `slug` and an optional `track`. It asks whether you want to run the sample or build it in, shows you a plan before writing anything, keeps the safety rules (fail closed, no keys in code, no auto-approval), and finishes by running the tests.
 
 ### What an answer looks like
 

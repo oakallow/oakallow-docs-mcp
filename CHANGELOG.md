@@ -2,6 +2,13 @@
 
 All notable changes to the oakallow docs MCP server are documented here. Versions match the `version` field in `server.json`.
 
+## 1.1.1
+
+- **The grant credits blueprint is now a complete server**, built the way a production app's MCP server is: OAuth 2.1 sign-in, oakGuard built in (a key pair trusted workload, no API key), tools annotated so they land correctly in oakallow, a make-good request that holds the REF, an MCP Apps card that carries the live status and checks a waiting approval on its own, and a `check_setup` checklist. It runs on Cloudflare Workers with demo data, and includes `seedTools` for registering its tools from your own admin backend, a skill for the agent, and tests that cover every safety rule.
+- **Trusted workloads only, no API keys.** The server signs in with its own Key pair trusted workload (standard access); tools are registered with a separate setup workload (management access) that never sits on the MCP server. oakallow keeps the two apart.
+- **Steps to the finish line**: what to set up in oakallow (account and passkey, notification channels, approvers, two trusted workloads, the tools), then the run from Cowork to an approved, single, confirmed grant.
+- The curl Try it is gone; the dashboard's Quick Start covers a first call.
+
 ## 1.1.0
 
 - **Blueprints.** Two new tools, `list_blueprints` and `get_blueprint`, return working samples for governing an agent with oakallow: a no-code Try it, the oakallow setup, sign-in, the flow (ask first, follow the REF, run once, report), the partner track, rules, card states, tests and the finish line. Pick the `own_team` or `partner` track, and ask for one section or one sample file at a time.
