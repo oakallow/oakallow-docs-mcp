@@ -2,6 +2,13 @@
 
 All notable changes to the oakallow docs MCP server are documented here. Versions match the `version` field in `server.json`.
 
+## 1.1.3
+
+- **New blueprint: campaigns MCP, governed through your authority** (`partner-campaigns`). It shows how to bring an MCP server under control through your verified authority. Publish it once, and any team you grant turns it on in its orgs: your own team's orgs, your customers' orgs, or both. Every governed call is decided by the rules and approvers of the org the person is working in, and that org pays for the checks.
+- **No seeding.** Tools reach each org from the server's own tools/list. A read-only or non-destructive tool is allowed, and everything else needs approval.
+- **What's included:** authority key sign-in, grants from your admin backend, and `choose_org` for people in more than one org. It also has an MCP Apps card that carries the live status, a `check_setup` checklist, and a working sample with tests for every safety rule.
+- **Clearer tracks.** The `partner` track in `list_blueprints` and `get_blueprint` now says it covers any org that turns the server on, your own team's included, not only customers.
+
 ## 1.1.2
 
 - **The blueprint's sample comes as a curated package.** `get_blueprint` with `section: "sample"` lists the files by group with their sizes, and the new `group` option fetches one group (`file` still fetches one file). The groups say what to do with each: `oakguard` (copy as is), `app` (replace with your tools), `card`, `server`, `admin`, `tests` and `project`.
