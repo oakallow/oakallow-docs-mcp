@@ -2,6 +2,14 @@
 
 All notable changes to the oakallow docs MCP server are documented here. Versions match the `version` field in `server.json`.
 
+## 1.1.2
+
+- **The blueprint's sample comes as a curated package.** `get_blueprint` with `section: "sample"` lists the files by group with their sizes, and the new `group` option fetches one group (`file` still fetches one file). The groups say what to do with each: `oakguard` (copy as is), `app` (replace with your tools), `card`, `server`, `admin`, `tests` and `project`.
+- **The oakGuard part of the sample stands on its own** in `src/oakguard/`: the client, `governed()` (ask first, run once, report, fail closed), the Ready to test checklist and `seedTools`. Keep it as is and replace `src/app/` with your own tools.
+- **An example admin backend** for registering the tools: a separate Worker behind Cloudflare Access, so the setup key never sits on the MCP server, with a record of every run.
+- **Clearer setup:** the exact key commands, the org's credit, local testing behind a tunnel, the npm install-scripts step, and token refresh about 5 minutes before expiry, as the API reference says.
+- **The agent's reply points to the card** instead of restating a status that goes stale.
+
 ## 1.1.1
 
 - **The grant credits blueprint is now a complete server**, built the way a production app's MCP server is: OAuth 2.1 sign-in, oakGuard built in (a key pair trusted workload, no API key), tools annotated so they land correctly in oakallow, a make-good request that holds the REF, an MCP Apps card that carries the live status and checks a waiting approval on its own, and a `check_setup` checklist. It runs on Cloudflare Workers with demo data, and includes `seedTools` for registering its tools from your own admin backend, a skill for the agent, and tests that cover every safety rule.
