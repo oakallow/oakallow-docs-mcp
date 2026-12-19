@@ -128,7 +128,7 @@ Every tool is read-only and marked `readOnlyHint: true`.
 
 ## Blueprints
 
-A blueprint is a complete, working pattern for your own MCP server with oakGuard built in, the way a production app's server is built: OAuth 2.1 sign-in, tools annotated so they land correctly in oakallow, a server that asks oakallow before every governed tool, an MCP Apps card that carries the live status, and a setup checklist. The first one grants credits after a coupon investigation, only after a person approves.
+A blueprint is a complete, working pattern for your own MCP server with oakGuard built in, the way a production app's server is built: OAuth 2.1 sign-in, tools annotated so they land correctly in oakallow, a server that asks oakallow before every governed tool, an MCP Apps card that carries the live status, and a setup checklist. There are three: `grant-credits` grants credits after a coupon investigation, only after a person approves; `partner-campaigns` is an MCP server published on your verified authority, where each org that turns it on decides; and `server-operations` decides each call by the environment it acts in (each environment is a tenant), so a reboot runs at once in staging and waits for approval in production.
 
 Two ways to use one:
 

@@ -2,6 +2,15 @@
 
 All notable changes to the oakallow docs MCP server are documented here. Versions match the `version` field in `server.json`.
 
+## 1.1.4 (draft, not released)
+
+- **New blueprint: server operations, decided per environment** (`server-operations`). An operations MCP server published on your verified authority, where the environment a call acts in decides it. Each environment is an oakallow tenant, so a service restart runs at once in staging and waits for a person's approval in production. Destructive tools (reboot, rotate credentials) need approval in every environment. An approval is for one server only and runs once.
+- **Environments set up from your admin backend.** The sample creates a tenant per environment and a starting set of rules with the org's setup trusted workload, and never overwrites a rule an admin has changed since. The setup checklist checks each environment's rules.
+- **The publisher's approval floor.** The blueprints show the Partner page's Published, Approval and Locked boxes: a tool that requires approval stays that way in every org unless the publisher unlocks it.
+- **Cards that keep their state.** In all three blueprints, card buttons run their tool directly, and a card keeps its latest state when the conversation is reopened (a server-side card store with two app-only tools). A list card stays a list: each result updates its row.
+- **Tool categories.** Every sample tool declares `_meta["io.oakallow/category"]`, so a long tool list is grouped in oakallow.
+- **Fake servers, one adapter.** The server operations sample's servers are fake, so anyone can run it and nothing real can break; one adapter file is where your cloud's API goes.
+
 ## 1.1.3
 
 - **New blueprint: campaigns MCP, governed through your authority** (`partner-campaigns`). It shows how to bring an MCP server under control through your verified authority. Publish it once, and any team you grant turns it on in its orgs: your own team's orgs, your customers' orgs, or both. Every governed call is decided by the rules and approvers of the org the person is working in, and that org pays for the checks.
